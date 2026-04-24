@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🧠 AI Tools Catalog</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <h1>🧠 Каталог AI-инструментов</h1>
+        <button id="theme-toggle" class="theme-btn" aria-label="Переключить тему">🌙</button>
+      </div>
+      <p class="subtitle">Сравнение сервисов для работы, креатива и автоматизации</p>
+    </header>
+    
+    <!-- Панель управления -->
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="🔍 Поиск по названию или описанию..." />
+        <button id="search-clear" class="hidden">✕</button>
+      </div>
+      
+      <div class="sort-controls">
+        <label for="sort-select">Сортировка:</label>
+        <select id="sort-select">
+          <option value="rating-desc">⭐ По рейтингу (высокий → низкий)</option>
+          <option value="rating-asc">⭐ По рейтингу (низкий → высокий)</option>
+          <option value="name-asc">🔤 По названию (А → Я)</option>
+          <option value="name-desc">🔤 По названию (Я → А)</option>
+          <option value="vpn-first">🔒 Сначала без VPN</option>
+          <option value="vpn-last">🔓 Сначала с VPN</option>
+        </select>
+      </div>
+    </div>
+    
+    <!-- Фильтры категорий -->
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-category="all">Все</button>
+      <button class="filter-btn" data-category="text">Текст и ресёрч</button>
+      <button class="filter-btn" data-category="web">Сайты и MVP</button>
+      <button class="filter-btn" data-category="present">Презентации</button>
+      <button class="filter-btn" data-category="image">Изображения</button>
+      <button class="filter-btn" data-category="video">Видео</button>
+      <button class="filter-btn" data-category="auto">Автоматизация</button>
+      <button class="filter-btn" data-category="local">Локальные</button>
+    </div>
+    
+    <!-- Статистика -->
+    <div class="stats" id="stats"></div>
+    
+    <!-- Каталог -->
+    <div class="grid" id="catalog"></div>
+    
+    <!-- Сообщение "ничего не найдено" -->
+    <div id="no-results" class="no-results hidden">
+      <p>😔 Ничего не найдено по вашему запросу</p>
+      <button id="reset-filters" class="filter-btn">Сбросить фильтры</button>
+    </div>
+    
+    <footer>
+      <p>Данные обновлены: <span id="last-update">2026</span> | 
+         <a href="#" id="export-json">📥 Экспорт данных (JSON)</a> | 
+         <a href="https://github.com" target="_blank">💻 Исходный код</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
